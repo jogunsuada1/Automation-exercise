@@ -80,8 +80,8 @@ test('Test case 1: Resgister user.', async ({page}) => {
     await page.locator('a[data-qa="continue-button"]').click();
 });
 
-   // Test case 2: Verify product quantity in cart
-test.only('Test case 2: Verify product quantity in cart', async ({page}) => {
+   // Test case 2: login user with correct email and password
+test('Test case 2: login user with correct email and password', async ({page}) => {
 
      // to block ads and trackers.
     await page.route('**/*google*/**', route => route.abort());
@@ -144,6 +144,8 @@ test.only('Test case 2: Verify product quantity in cart', async ({page}) => {
     //click 'Continue' button
     await page.locator('a[data-qa="continue-button"]').click();
 
+    //logout to begin the actual test
+
     await page.locator('a[href="/logout"]').click();
 
 
@@ -161,7 +163,7 @@ test.only('Test case 2: Verify product quantity in cart', async ({page}) => {
     await page.locator('button[data-qa="login-button"]').click();
 
     //verify that 'Logged in as username' is visible
-    await expect(page.locator('a:has-text("Logged in as joseph")')).toBeVisible();    
+    await expect(page.locator('a:has-text("Logged in as John Doe")')).toBeVisible();    
 
     //click 'Delete Account' button
     await page.locator('a[href="/delete_account"]').click();
@@ -230,7 +232,7 @@ test('Test case 4: Verify that user can logout successfully', async ({page}) => 
     await page.locator('button[data-qa="login-button"]').click();
 
     //verify that 'Logged in as username' is visible
-    await expect(page.locator('a:has-text("Logged in as joseph")')).toBeVisible();
+    await expect(page.locator('a:has-text("Logged in as John Doe")')).toBeVisible();
 
     //click 'Logout' button
     await page.locator('a[href="/logout"]').click();
@@ -306,7 +308,7 @@ test('Test case 6: Contact us form' , async ({page}) => {
     //click 'OK' button on alert
     page.on('dialog', async dialog => {
         await dialog.accept();
-    });
+    }); 
 
     //click 'Submit' button
     await page.locator('input[data-qa="submit-button"]').click();
@@ -492,24 +494,26 @@ test('Test case 12: Add product in cart', async ({page}) => {
     //click on 'Products' button
     await page.locator('a[href="/products"]').click();
 
-    //verify user is navigated to PRODUCTS page successfully
-    await expect(page).toHaveURL('https://automationexercise.com/products');
+    //Hover on first product and click 'Add to cart'
+    await page.locator('a[data-product-id="1"]').first().click();
+    
+    //click "Continue Shopping" button
+    await page.locator('button:has-text("Continue Shopping")').click();
 
-    //click on the first product
-    await page.locator('a[href="/product_details/1"]').first().click();
+    //Hover on second product and click 'Add to cart'
+    await page.locator('a[data-product-id="2"]').first().click();
 
-    //verify user is navigated to PRODUCT DETAILS page successfully
-    await expect(page).toHaveURL('https://automationexercise.com/product_details/1');
+    //click 'View Cart' button
+    await page.locator('a[href="/view_cart"]').nth(1).click();
+    
+    //verify both products are added to Cart
+    await expect(page.locator('td.cart_description')).toContainText(['Blue Top', 'Men Tshirt']);
 
-    //increase quantity
-    await page.locator('a[onclick="changeQuantity(1)"]').click();
-
-    //click on 'Add to cart' button
-    await page.locator('button:has-text("Add to cart")').click();
-
-    //verify success message 'Product added to cart' is visible
-    await expect(page.locator('div[class="alert-success alert"]')).toBeVisible();
-})
+    //verify their prices, quantity and total price
+    await expect(page.locator('td.cart_price')).toHaveText(['Rs. 500', 'Rs. 400']);
+    await expect(page.locator('td.cart_quantity')).toHaveText(['1', '1']);
+    await expect(page.locator('td.cart_total')).toHaveText(['Rs. 500', 'Rs. 400']);
+});
 
     // Test Case 13: Verify product quantity in cart
 test('Test case 13: Verify product quantity in cart', async ({page}) => {
@@ -531,9 +535,7 @@ test('Test case 13: Verify product quantity in cart', async ({page}) => {
     await expect(page.locator('div[class="product-information"]')).toBeVisible();
 
     //increase quantity to 4
-    await page.locator('a[onclick="changeQuantity(1)"]').click();
-    await page.locator('a[onclick="changeQuantity(1)"]').click();
-    await page.locator('a[onclick="changeQuantity(1)"]').click();
+    await page.locator('input[id="quantity"]').fill('4');
 
     //click 'Add to cart' button
     await page.locator('button:has-text("Add to cart")').click();
@@ -579,9 +581,11 @@ test('Test Case 14: Place Order: Register while checkout.' , async ({page}) =>{
     //click 'Register / Login' button
     await page.locator('a[href="/login"]').nth(1).click();
 
+    const randomEmail = `testuser_${Date.now()}@example.com`;
+
     //fill in all the details in signup form and create account
     await page.locator('input[data-qa="signup-name"]').fill('Joseph Seven');
-    await page.locator('input[data-qa="signup-email"]').fill('joseph.temitope@example.com');
+    await page.locator('input[data-qa="signup-email"]').fill(randomEmail);
     await page.locator('button[data-qa="signup-button"]').click();
 
     await page.locator('input[id="id_gender1"]').check();
@@ -616,14 +620,14 @@ test('Test Case 14: Place Order: Register while checkout.' , async ({page}) =>{
     await page.locator('a[href="/view_cart"]').nth(0).click();
 
     //click proceed to checkout button
-    await page.locator('a:has-text("Proceed To Checkout")').click();
+    await page.locator('a.check_out').click();
 
     //Verify address details and review your order
     await page.locator('div[class="checkout-information"]').scrollIntoViewIfNeeded();
 
     //Enter description in comment text area and click 'Place Order'
     await page.locator('textarea[name="message"]').fill('Please deliver between 9 AM and 5 PM.');
-    await page.locator('a:has-text("Place Order")').click();
+    await page.locator('a[href="/payment"]').click();
 
     //enter payment details: Name on Card, Card Number, CVC, Expiration date
     await page.locator('input[name="name_on_card"]').fill('Joseph Seven');
@@ -633,10 +637,10 @@ test('Test Case 14: Place Order: Register while checkout.' , async ({page}) =>{
     await page.locator('input[name="expiry_year"]').fill('2025');
 
     //click 'Pay and Confirm Order' button
-    await page.locator('button:has-text("Pay and Confirm Order")').click();
+    await page.locator('button[data-qa="pay-button"]').click();
 
     //verify success message 'Your order has been placed successfully!' is visible
-    //await expect(page.locator('p:has-text("Your order has been placed successfully!")')).toBeVisible();
+    //await expect(page.locator('div.alert-success')).toBeVisible();
 
     //click 'Delete Account' button
     await page.locator('a[href="/delete_account"]').nth(0).click();
@@ -913,7 +917,7 @@ test('Test Case 19: View & Cart Brand Products', async ({page}) => {
 })
 
     // Test Case 20: Search Products and Verify Cart After Login
-test('Test Case 20: Search Products and Verify Cart After Login', async ({page}) => {
+test.only('Test Case 20: Search Products and Verify Cart After Login', async ({page}) => {
     // To block all ads
     await page.route('**/*google*/**' , route => route.abort());
     await page.route('**/*doubleclick*/**' ,route => route.abort());
@@ -946,7 +950,7 @@ test('Test Case 20: Search Products and Verify Cart After Login', async ({page})
     const productNames = await page.locator('.productinfo p').allInnerTexts();
 
     for (const name of productNames) {
-        expect(name.toLowerCase()).toContain('top');
+        expect(name.toLowerCase()).toContain('Top');
     }
     //test fails heree 
 });
