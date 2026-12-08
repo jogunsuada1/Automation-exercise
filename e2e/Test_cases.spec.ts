@@ -5,7 +5,7 @@ function uniqueEmail(prefix = 'testuser') {
 }
 
 // test caeses for automation exercise website 
-test.describe.only('Automation Exercise Test Cases:1-5', () => {
+test.describe('Automation Exercise Test Cases:1-5', () => {
 
     test('Test case 1: Resgister user.', async ({page}) => {
 
@@ -275,7 +275,7 @@ test.describe.only('Automation Exercise Test Cases:1-5', () => {
     });
 });
 
-test.describe('Automation Exercise Test Cases:6-10', () => {
+test.describe.only('Automation Exercise Test Cases:6-10', () => {
 
         //Test case 6: Contact us form
     test('Test case 6: Contact us form' , async ({page}) => {   
@@ -318,6 +318,7 @@ test.describe('Automation Exercise Test Cases:6-10', () => {
         //click 'Submit' button
         await page.locator('input[data-qa="submit-button"]').click();
 
+        await page.pause();
         //verify success message 'Success! Your details have been submitted successfully.' is visible
         await expect(page.locator('div:has-text("Success! Your details have been submitted successfully.")').nth(0)).toBeVisible();
 
