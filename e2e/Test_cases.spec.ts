@@ -275,7 +275,7 @@ test.describe('Automation Exercise Test Cases:1-5', () => {
     });
 });
 
-test.describe.only('Automation Exercise Test Cases:6-10', () => {
+test.describe('Automation Exercise Test Cases:6-10', () => {
 
         //Test case 6: Contact us form
     test('Test case 6: Contact us form' , async ({page}) => {   
@@ -489,7 +489,7 @@ test.describe('Automation Exercise Test Cases:11-15', () => {
     });
 
         //Test case 12: Add product in cart
-    test('Test case 12: Add product in cart', async ({page}) => {
+    test.only('Test case 12: Add product in cart', async ({page}) => {
         // to block ads and trackers.
         await page.route('**/*google*/**', route => route.abort());
         await page.route('**/*doubleclick*/**', route => route.abort());
