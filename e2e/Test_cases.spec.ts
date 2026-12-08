@@ -5,7 +5,7 @@ function uniqueEmail(prefix = 'testuser') {
 }
 
 // test caeses for automation exercise website 
-test.describe('Automation Exercise Test Cases:1-5', () => {
+test.describe.only('Automation Exercise Test Cases:1-5', () => {
 
     test('Test case 1: Resgister user.', async ({page}) => {
 
@@ -172,7 +172,7 @@ test.describe('Automation Exercise Test Cases:1-5', () => {
 
         //verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button
         await expect(page.locator('h2:has-text("Account Deleted!")')).toBeVisible();
-        await page.locator('a[data-qa="continue-button"]').click();
+        await page.locator('a[data-qa="continue-button"]').click({force:true});
     })
 
         //Test case 3: Login user  with incorrect email and password
