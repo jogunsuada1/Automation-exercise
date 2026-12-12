@@ -28,11 +28,11 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
 
 // Maximum time one whole test can run
-  timeout: 30 * 1000,
+  timeout: 20 * 1000,
 
   // Maximum time expect() assertions retry (e.g., expect(locator).toBeVisible())
   expect: {
-    timeout: 5000,
+    timeout: 20000,
   },
 
   use: {

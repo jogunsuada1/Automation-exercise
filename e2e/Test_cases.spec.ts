@@ -4,10 +4,10 @@ function uniqueEmail(prefix = 'testuser') {
     return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}@example.com`;
 }
 
-// test caeses for automation exercise website 
+// test cases for automation exercise website 
 test.describe('Automation Exercise Test Cases:1-5', () => {
 
-    test('Test case 1: Resgister user.', async ({page}) => {
+    test('Test case 1: Register user.', async ({page}) => {
 
     // to block ads and trackers.
     await page.route('**/*google*/**', route => route.abort());
@@ -489,7 +489,7 @@ test.describe('Automation Exercise Test Cases:11-15', () => {
     });
 
         //Test case 12: Add product in cart
-    test.only('Test case 12: Add product in cart', async ({page}) => {
+    test('Test case 12: Add product in cart', async ({page}) => {
         // to block ads and trackers.
         await page.route('**/*google*/**', route => route.abort());
         await page.route('**/*doubleclick*/**', route => route.abort());
@@ -551,7 +551,7 @@ test.describe('Automation Exercise Test Cases:11-15', () => {
         await page.locator('button:has-text("Add to cart")').click();
 
         //click 'View Cart' button
-        await page.locator('a:has-text("View Cart")').click();
+        await page.locator('a[href="/view_cart"]').nth(1).click();
 
         //verify that product displayed in cart page with exact quantity
         await expect(page.locator('td.cart_quantity')).toHaveText('4');
@@ -866,7 +866,7 @@ test.describe('Automation Exercise Test Cases:16-20', () => {
     });
 
         // Test Case 18: View Category Products
-    test('Test Case 18: View Category Products', async ({page}) => {
+    test.only('Test Case 18: View Category Products', async ({page}) => {
         // To block all ads
         await page.route('**/*google*/**' , route => route.abort());
         await page.route('**/*doubleclick*/**' ,route => route.abort());
